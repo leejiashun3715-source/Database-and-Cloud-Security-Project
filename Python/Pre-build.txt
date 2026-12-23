@@ -9,3 +9,18 @@ python -m venv .venv
 pip install flask pyodbc
 
 顺手确认本机装了哪个 ODBC 驱动（PowerShell 一行查出）：看到 ODBC Driver 18 for SQL Server 或 17 即可；没有的话再装对应驱动。
+==========================================================================================================================
+在完成以上步骤切app.py能正常运行，启动服务：python app.py测健康检查与商品接口：
+  浏览器或 curl [http://127.0.0.1:5000/health](http://127.0.0.1:5000/health)
+  浏览器或 curl [http://127.0.0.1:5000/products](http://127.0.0.1:5000/products)
+测审计写入接口（PowerShell）：
+Invoke-RestMethod -Uri "http://127.0.0.1:5000/audit-test" `
+  -Method Post `
+  -ContentType "application/json" `
+  -Body '{"user_id":2,"action_type":"FLASK_API_CHECK","target_table":"Products","record_id":"1"}'
+回到 SSMS 查一眼 dbo.Audit_Logs 最新行，确认 FLASK_API_CHECK 已落库。
+==============================================================================================================================
+来自AI小建议
+顺手核对一个后续升级点
+如果你们还要把 登录/下单/支付 补齐（比如演示 PDPA 2010 里的最小化展示与会话控制），建议把 app.py 拆成 routes/ + db.py，并在响应里明确过滤掉 CreditCard_Number。
+你现在是先在虚拟机里把 /health 和 /products 跑通，还是需要顺手加一个最简前端页面（HTML 表单测下单 + 审计）？
