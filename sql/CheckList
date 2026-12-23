@@ -1,0 +1,15 @@
+USE EcommerceDB;
+GO
+
+SELECT name
+FROM sys.tables
+ORDER BY name;
+
+SELECT
+    fk.name AS fk_name,
+    OBJECT_NAME(fk.parent_object_id) AS table_name,
+    OBJECT_NAME(fk.referenced_object_id) AS ref_table
+FROM sys.foreign_keys fk;
+
+SELECT name, definition
+FROM sys.check_constraints;
