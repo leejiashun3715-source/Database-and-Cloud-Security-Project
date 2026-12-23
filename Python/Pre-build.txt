@@ -10,7 +10,7 @@ pip install flask pyodbc
 
 顺手确认本机装了哪个 ODBC 驱动（PowerShell 一行查出）：看到 ODBC Driver 18 for SQL Server 或 17 即可；没有的话再装对应驱动。
 ==========================================================================================================================
-在完成以上步骤切app.py能正常运行，启动服务：python app.py测健康检查与商品接口：
+在完成以上步骤切app.py能正常运行，跑通联调并留 Part 3 截图启动服务：python app.py测健康检查与商品接口：
   浏览器或 curl [http://127.0.0.1:5000/health](http://127.0.0.1:5000/health)
   浏览器或 curl [http://127.0.0.1:5000/products](http://127.0.0.1:5000/products)
 测审计写入接口（PowerShell）：
