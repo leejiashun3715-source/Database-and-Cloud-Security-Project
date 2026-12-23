@@ -1,5 +1,5 @@
 # Database-and-Cloud-Security
-<h1>CCS6344 T2630 Assignment Database & Cloud Security 1</h1>
+<h2>CCS6344 T2630 Assignment Database & Cloud Security 1</h2>
 Group: TC1L <br>
 Member: <br>
 NG ZE JIAN <br>
