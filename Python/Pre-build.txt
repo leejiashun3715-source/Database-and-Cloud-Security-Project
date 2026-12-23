@@ -1,0 +1,11 @@
+在 Windows Server 虚拟机里建一个 ecommerce_flask 目录（建议和 schema.sql / seed.sql / security.sql 分开或放进同一仓库的 app/ 子目录）
+
+Power Shell(INSIDE VM)
+
+mkdir C:\ecommerce_flask
+cd C:\ecommerce_flask
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install flask pyodbc
+
+顺手确认本机装了哪个 ODBC 驱动（PowerShell 一行查出）：看到 ODBC Driver 18 for SQL Server 或 17 即可；没有的话再装对应驱动。
