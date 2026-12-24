@@ -5,7 +5,7 @@ Power Shell(INSIDE VM)
 mkdir C:\ecommerce_flask
 cd C:\ecommerce_flask
 直接跑去下载python
-python -m venv .venv
+python -m venv .venv #如果这行跑不动，先打Set-ExecutionPolicy -Scope CurrentUser RemoteSigned，按Y，再继续执行 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install flask pyodbc
 
