@@ -2,7 +2,7 @@
 <h2>CCS6344 T2630 Assignment Database & Cloud Security 1</h2>
 Group: TC1L <br>
 Member: <br>
-NG ZE JIAN <br>
+NG ZE JIAN - 252UC254QS<br>
 LEE JIA SHUN - 253UC256VS <br> 
 WONG YUK LEONG - 253UC256VH <br><br>
 
