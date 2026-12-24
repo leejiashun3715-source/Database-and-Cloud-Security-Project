@@ -4,6 +4,7 @@ Power Shell(INSIDE VM)
 
 mkdir C:\ecommerce_flask
 cd C:\ecommerce_flask
+直接跑去下载python
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install flask pyodbc
