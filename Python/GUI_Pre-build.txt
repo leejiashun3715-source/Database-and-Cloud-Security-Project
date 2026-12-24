@@ -1,0 +1,23 @@
+考虑到老师可能要我们展示一个能用能跑能交互的app，所以我认为是时候要用到HTML了！！(其实只是因为哈吉咪思维散发又喵言喵语了--__--)
+本编将会利用HTML,Python Flask来完成，当然如果你们想要用其他的来做一个网页也是可以的，我已经燃尽了（哈吉咪太贪吃了，token已经烧到差不多了）
+那么就让我们开始吧（其实我也有点忘记了，刚改完assignment ...)
+温馨提醒：本编为Pre-build.txt的后篇，请确保已经下载了python, 可以激活虚拟环境 (命令提示符最前面出现 (.venv))，安装 Flask 和 pyodbc 
+===================================================================================================================================
+请在power shell里运行这些code  --在VM里power shell是无敌的哒！！
+首先我们需要创建一个全新的文件夹
+cd C:\
+mkdir C:\ecommerce_flask_ui\templates
+cd C:\ecommerce_flask_ui
+
+再用 Notepad 新建 index.html
+notepad C:\ecommerce_flask_ui\templates\index.html
+enter之后我们会跳去notepad里，确保notepad文件名字为index，把我放在HTML里的code copy&paste进去
+
+让我们回到power shell里写下
+cd C:\ecommerce_flask_ui
+notepad C:\ecommerce_flask_ui\app_gui.py 
+enter之后我们会跳去notepad里，确保notepad文件名字为app_gui，那么把我放在Python里的app_gui copy&paste进去
+
+那么我们的能交互的网页第一步算是做到了.......但是很多bug, 需要修改，改善，其实用本机来进行修改和改善！！
+=====================================================================================================================================
+--本篇由燃尽的LEON 和 贪吃爱玩的GEMINI AI 共同创作
