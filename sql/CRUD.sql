@@ -1,5 +1,5 @@
 --本篇只是为了测试CRUD来给task2的，注意老师只是要insert->delete->insert，需要那一部分就自取
---查看所有值(before)
+--Search Value(before)
 USE EcommerceDB;
 GO
 SELECT product_id, merchant_id, product_name, unit_price, stock_qty
