@@ -8,6 +8,7 @@ cd C:\ecommerce_flask
 python -m venv .venv #如果这行跑不动，先打Set-ExecutionPolicy -Scope CurrentUser RemoteSigned，按Y，再继续执行 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install flask pyodbc
+#可以的话能直接更新，照着写python.exe -m pip install --upgrade pip
 
 顺手确认本机装了哪个 ODBC 驱动（PowerShell 一行查出）：看到 ODBC Driver 18 for SQL Server 或 17 即可；没有的话再装对应驱动。
 ==========================================================================================================================
