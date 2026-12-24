@@ -18,6 +18,14 @@ cd C:\ecommerce_flask_ui
 notepad C:\ecommerce_flask_ui\app_gui.py 
 enter之后我们会跳去notepad里，确保notepad文件名字为app_gui，那么把我放在Python里的app_gui copy&paste进去
 
-那么我们的能交互的网页第一步算是做到了.......但是很多bug, 需要修改，改善，其实用本机来进行修改和改善！！
+回到我们的power shell
+cd C:\ecommerce_flask_ui
+C:\ecommerce_flask\.venv\Scripts\Activate.ps1
+python app_gui.py
+看到 Running on [http://127.0.0.1:5001](http://127.0.0.1:5001) 后，打开浏览器访问 [http://127.0.0.1:5001/](http://127.0.0.1:5001/)
+就能看到我们的网页了
+
+那么我们的能交互的网页第一步算是做到了.......但是很多bug, 需要修改，改善。
+其实是可以用本机来进行修改和改善的，改一点参数应该就可以了
 =====================================================================================================================================
 --本篇由燃尽的LEON 和 贪吃爱玩的GEMINI AI 共同创作
