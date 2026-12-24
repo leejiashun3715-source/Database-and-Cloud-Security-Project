@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>EcommerceDB Storefront</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; margin: 0; background: #f5f6f8; color: #1f2937; }
+    header { background: #111827; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .tabs button { background: #1f2937; color: #e5e7eb; border: 1px solid #374151; padding: 8px 14px; margin-left: 8px; border-radius: 6px; cursor: pointer; }
+    .tabs button.active { background: #2563eb; border-color: #2563eb; color: #fff; }
+    main { max-width: 1060px; margin: 24px auto; padding: 0 16px; display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .card, .panel { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+    .price { font-size: 18px; font-weight: 700; margin: 8px 0; }
+    .muted { color: #6b7280; font-size: 13px; }
+    button.primary { background: #2563eb; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; width: 100%; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid #e5e7eb; padding: 8px; text-align: left; }
+    input { width: 100%; box-sizing: border-box; padding: 7px 10px; margin: 6px 0 12px; border: 1px solid #d1d5db; border-radius: 6px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #dcfce7; color: #166534; font-size: 12px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <strong>EcommerceDB Platform</strong>
+      <span id="dbBadge" class="badge" style="margin-left:10px;">Checking...</span>
+    </div>
+    <div class="tabs">
+      <button id="tabStore" class="active" onclick="switchTab('store')">Storefront</button>
+      <button id="tabOrders" onclick="switchTab('orders')">Orders</button>
+      <button id="tabAudit" onclick="switchTab('audit')">Audit Logs</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="viewStore">
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <section id="viewOrders" class="panel hidden">
+      <h3>Recent Orders</h3>
+      <table><thead><tr><th>ID</th><th>User</th><th>Status</th><th>Total</th><th>Time</th></tr></thead><tbody id="ordersBody"></tbody></table>
+    </section>
+
+    <section id="viewAudit" class="panel hidden">
+      <h3>Audit Logs</h3>
+      <table><thead><tr><th>Log</th><th>Action</th><th>Table</th><th>Record</th><th>IP</th><th>Time</th></tr></thead><tbody id="auditBody"></tbody></table>
+    </section>
+
+    <aside class="panel">
+      <h3>Cart & Checkout</h3>
+      <div id="cartList" class="muted">No items added yet.</div>
+      <hr style="margin:14px 0; border:none; border-top:1px solid #e5e7eb;">
+      <label class="muted">User ID</label>
+      <input id="userId" type="number" value="2">
+      <label class="muted">Demo Card Last 4 (stored masked)</label>
+      <input id="cardLast4" type="text" maxlength="4" value="4242">
+      <button class="primary" onclick="checkout()">Place Order & Log Audit</button>
+      <p id="statusMsg" class="muted" style="margin-top:10px;"></p>
+    </aside>
+  </main>
+
+  <script>
+    let products = [];
+    let cart = {};
+
+    function switchTab(name) {
+      ['store', 'orders', 'audit'].forEach(t => {
+        document.getElementById('view' + t[0].toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== name);
+        document.getElementById('tab' + t[0].toUpperCase() + t.slice(1)).classList.toggle('active', t === name);
+      });
+      if (name === 'orders') loadOrders();
+      if (name === 'audit') loadAudit();
+    }
+
+    async function loadHealth() {
+      const r = await fetch('/health');
+      const d = await r.json();
+      document.getElementById('dbBadge').textContent = d.status === 'ok' ? `DB: ${d.database}` : 'DB Error';
+    }
+
+    async function loadProducts() {
+      const r = await fetch('/products');
+      products = await r.json();
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = products.map(p => `
+        <div class="card">
+          <div><strong>${p.product_name}</strong></div>
+          <div class="muted">Stock: ${p.stock_qty}</div>
+          <div class="price">$${p.unit_price.toFixed(2)}</div>
+          <button class="primary" ${p.stock_qty <= 0 ? 'disabled' : ''} onclick="addToCart(${p.product_id})">Add to Cart</button>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(pid) {
+      cart[pid] = (cart[pid] || 0) + 1;
+      renderCart();
+    }
+
+    function renderCart() {
+      const ids = Object.keys(cart).map(Number);
+      if (!ids.length) {
+        document.getElementById('cartList').innerHTML = '<span class="muted">No items added yet.</span>';
+        return;
+      }
+      let total = 0;
+      const lines = ids.map(id => {
+        const p = products.find(x => x.product_id === id);
+        if (!p) return '';
+        const qty = cart[id];
+        total += p.unit_price * qty;
+        return `<div>${p.product_name} × ${qty} — $${(p.unit_price * qty).toFixed(2)}</div>`;
+      });
+      lines.push(`<div style="margin-top:8px;"><strong>Total: $${total.toFixed(2)}</strong></div>`);
+      document.getElementById('cartList').innerHTML = lines.join('');
+    }
+
+    async function checkout() {
+      const items = Object.entries(cart).map(([product_id, qty]) => ({ product_id: Number(product_id), qty }));
+      const r = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          user_id: Number(document.getElementById('userId').value || 2),
+          card_last4: document.getElementById('cardLast4').value || '4242',
+          items
+        })
+      });
+      const d = await r.json();
+      const msg = document.getElementById('statusMsg');
+      if (!r.ok) {
+        msg.textContent = d.error || 'Checkout failed';
+        return;
+      }
+      cart = {};
+      renderCart();
+      await loadProducts();
+      msg.textContent = `Order #${d.order_id} created ($${d.total_amount}), card masked as ${d.masked_card}.`;
+    }
+
+    async function loadOrders() {
+      const r = await fetch('/api/orders');
+      const rows = await r.json();
+      document.getElementById('ordersBody').innerHTML = rows.map(o => `
+        <tr><td>${o.order_id}</td><td>${o.user_id}</td><td>${o.status}</td><td>$${o.total_amount.toFixed(2)}</td><td>${o.created_at}</td></tr>
+      `).join('');
+    }
+
+    async function loadAudit() {
+      const r = await fetch('/api/audit-logs');
+      const rows = await r.json();
+      document.getElementById('auditBody').innerHTML = rows.map(a => `
+        <tr><td>${a.log_id}</td><td>${a.action_type}</td><td>${a.target_table}</td><td>${a.record_id}</td><td>${a.ip_address}</td><td>${a.event_time}</td></tr>
+      `).join('');
+    }
+
+    loadHealth();
+    loadProducts();
+  </script>
+</body>
+</html>
