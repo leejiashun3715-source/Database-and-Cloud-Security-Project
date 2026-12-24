@@ -22,7 +22,7 @@ IF DATABASE_PRINCIPAL_ID('role_audit_writer') IS NULL
 GO
 
 -- Least-privilege authorization: Grant only SELECT access to business tables.
-GRANT SELECT ON dbo.Brands TO role_app_reader;
+GRANT SELECT ON dbo.Merchants TO role_app_reader;
 GRANT SELECT ON dbo.Products TO role_app_reader;
 GRANT SELECT ON dbo.Orders TO role_app_reader;
 GRANT SELECT ON dbo.Order_Items TO role_app_reader;
