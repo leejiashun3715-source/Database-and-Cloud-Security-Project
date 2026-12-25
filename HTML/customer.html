@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Customer Store{% endblock %}
+{% block content %}
+  <h2>Products</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Product Name</th>
+        <th>Merchant</th>
+        <th>Unit Price</th>
+        <th>Stock Qty</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in products %}
+        <tr>
+          <td>{{ p["product_name"] }}</td>
+          <td>{{ p["company_name"] }}</td>
+          <td>{{ "%.2f"|format(p["unit_price"]) }}</td>
+          <td>{{ p["stock_qty"] }}</td>
+          <td>
+            {% if p["stock_qty"] > 0 %}
+              <a href="{{ url_for('checkout', product_id=p['product_id']) }}"><button type="button">Buy</button></a>
+            {% else %}
+              Out of stock
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>My Orders &amp; Payments</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>Date</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Card (Masked)</th>
+        <th>Payment Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for o in orders %}
+        <tr>
+          <td>#{{ o["order_id"] }}</td>
+          <td>{{ o["order_date"] }}</td>
+          <td>{{ "%.2f"|format(o["total_amount"]) }}</td>
+          <td>{{ o["status"] }}</td>
+          <td>{{ o["masked_card"] }}</td>
+          <td>{{ o["payment_status"] or "-" }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

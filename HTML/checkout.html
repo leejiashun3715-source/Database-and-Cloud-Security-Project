@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Simulated Payment{% endblock %}
+{% block content %}
+  <h2>Simulated Card Checkout</h2>
+  <div class="card">
+    <p><strong>Product:</strong> {{ product["product_name"] }}</p>
+    <p><strong>Merchant:</strong> {{ product["company_name"] }}</p>
+    <p><strong>Unit Price:</strong> {{ "%.2f"|format(product["unit_price"]) }}</p>
+    <p><strong>Available Stock:</strong> {{ product["stock_qty"] }}</p>
+  </div>
+
+  <form method="post">
+    <div><label>Quantity:<br><input type="number" name="quantity" min="1" max="{{ product['stock_qty'] }}" value="1" required></label></div>
+    <div><label>Simulated Credit Card Number:<br><input type="text" name="card_number" placeholder="e.g. 4111222233334444" required></label></div>
+    <button type="submit">Confirm Simulated Payment</button>
+    <a href="{{ url_for('customer_dashboard') }}"><button type="button">Cancel</button></a>
+  </form>
+{% endblock %}

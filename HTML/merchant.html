@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Merchant Inventory{% endblock %}
+{% block content %}
+  <h2>My Inventory — {{ merchant["company_name"] if merchant else "" }}</h2>
+  <p>You can only view and adjust stock for your own products.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Product ID</th>
+        <th>Product Name</th>
+        <th>Unit Price</th>
+        <th>Current Stock</th>
+        <th>Adjust Stock</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in products %}
+        <tr>
+          <td>{{ p["product_id"] }}</td>
+          <td>{{ p["product_name"] }}</td>
+          <td>{{ "%.2f"|format(p["unit_price"]) }}</td>
+          <td>{{ p["stock_qty"] }}</td>
+          <td>
+            <form class="inline" method="post" action="{{ url_for('merchant_update_stock') }}">
+              <input type="hidden" name="product_id" value="{{ p['product_id'] }}">
+              <input type="hidden" name="delta" value="-1">
+              <button type="submit">-1</button>
+            </form>
+            <form class="inline" method="post" action="{{ url_for('merchant_update_stock') }}">
+              <input type="hidden" name="product_id" value="{{ p['product_id'] }}">
+              <input type="hidden" name="delta" value="1">
+              <button type="submit">+1</button>
+            </form>
+            <form class="inline" method="post" action="{{ url_for('merchant_update_stock') }}">
+              <input type="hidden" name="product_id" value="{{ p['product_id'] }}">
+              <input type="number" name="delta" placeholder="+/- qty" style="width: 80px;" required>
+              <button type="submit">Apply</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

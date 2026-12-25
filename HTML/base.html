@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Ecommerce Security DEMO{% endblock %}</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 32px auto; padding: 0 16px; color: #222; }
+    nav { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; padding-bottom: 12px; margin-bottom: 20px; }
+    .flash { padding: 10px 14px; margin-bottom: 14px; border-radius: 4px; background: #eef4ff; border: 1px solid #b6d0ff; }
+    .flash.danger { background: #ffeaea; border-color: #f5b5b5; }
+    .flash.success { background: #e9f9ee; border-color: #a8dfb8; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #ccc; padding: 8px 10px; text-align: left; }
+    th { background: #f5f7fa; }
+    input, button { padding: 7px 10px; margin: 4px 0; }
+    .card { border: 1px solid #ddd; border-radius: 6px; padding: 16px; margin-bottom: 16px; }
+    .row { display: flex; gap: 16px; flex-wrap: wrap; }
+    .row .card { flex: 1; min-width: 260px; }
+    .inline { display: inline; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div><a href="{{ url_for('index') }}"><strong>EcommerceDB Security MVP</strong></a></div>
+    <div>
+      {% if session.get("user_id") %}
+        <span>{{ session.get("user_name") }} ({{ session.get("role") }})</span> |
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('index') }}">Choose Role</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for cat, msg in messages %}
+        <div class="flash {{ cat }}">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</body>
+</html>

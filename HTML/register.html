@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ role }} Register{% endblock %}
+{% block content %}
+  <h2>{{ role }} Registration</h2>
+  <form method="post">
+    <input type="hidden" name="role" value="{{ role }}">
+
+    {% if role == "Customer" %}
+      <div><label>Full Name:<br><input type="text" name="user_name" required></label></div>
+      <div><label>Address (CITY COUNTRY):<br><input type="text" name="home_address" required></label></div>
+      <div><label>Phone No:<br><input type="text" name="phone_no" required></label></div>
+      <div><label>Email:<br><input type="email" name="email" required></label></div>
+      <div><label>Password:<br><input type="password" name="password" required></label></div>
+      <p><small>Credit card number is not collected at registration; you enter a simulated card during checkout.</small></p>
+    {% else %}
+      <div><label>Company Name:<br><input type="text" name="company_name" required></label></div>
+      <div><label>Company Address (company_address):<br><input type="text" name="company_address" required></label></div>
+      <div><label>Phone No:<br><input type="text" name="phone_no"></label></div>
+      <div><label>Company Email (Used for login):<br><input type="email" name="email" required></label></div>
+      <div><label>Password:<br><input type="password" name="password" required></label></div>
+    {% endif %}
+
+    <button type="submit">Register as {{ role }}</button>
+  </form>
+  <p>Already have an account? <a href="{{ url_for('login', role=role) }}">Login here</a></p>
+{% endblock %}
