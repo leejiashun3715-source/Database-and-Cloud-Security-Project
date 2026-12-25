@@ -1,0 +1,40 @@
+最终能交互使用的网页已经设计好了！本篇会有点长但也算是完结之作了（当然是网页和DB的部分，好消息是之后完美只要根据老师的要求来加function就可以了）
+本编为续GUI_Pre-built.txt 和 Pre-build.txt 的又一力作 ----- 因为 LEON也不知道到底是自己把船开偏还是被GEMINI带偏结果了 --__--
+（冷知识 GUI_Pre-built.txt 和 Pre-build.txt只是为了演示Audit Log而存在 -- 也许GEMINI并没有犯错）
+为了方便我们改动，实验，我做了两套为了适应不同环境的Web Site
+==================================================本机篇=====================================================================================
+那就先从本机开始 -- 工具（VS Code即可）
+请开一个floder例如ecommerce_security_app里放我写的app_Local.py和db_lite.py  （db_lite.py就是我们写进SQL的轻型SQL，里面内容和VM里的一致）
+在ecommerce_security_app文件夹里再开一个floder，里面放我写的全部HTML进去 （HTML跑前端，由于老师不看审美，可以不做很好看--当然你们要做也是可以的）
+打开VS code， 打开terminal，输入python --version 检查有没有下载python
+python -c "import flask; print(flask.__version__)" 检查有没有python flask库（没有就输入pip install flask werkzeug 下载）
+先run db_lite.py，让系统自动创建db，再run app_Local.py，会输出[http://127.0.0.1:5000] 或者 (http://127.0.0.1:5000)
+复制http://127.0.0.1:5000到浏览器跑就能看到我们的网页啦！！（其实ctrl + click 网址就能在 VS Code里面看了）
+===================================================VM篇=====================================================================================
+那么现在是VM篇，我们要把local的部分搬进VM，步骤也是和上几篇差不多（其实还有更快的，VM共享文件，但我不会 --__--）
+为了防止报错，这里要把上几篇我们创建的ecommerce_flask_ui删掉 （当然其实你们也可以换名字，但是我懒惰改）
+打开Power Shell
+创建 mkdir C:\ecommerce_flask_ui 和  mkdir C:\ecommerce_flask_ui\templates
+输入 cd C:\ecommerce_flask_ui 
+再输入 C:\ecommerce_flask\.venv\Scripts\Activate.ps1 进到(.venv)状态
+现在我们用 Notepad 放入 db_sqlserver.py 
+notepad C:\ecommerce_flask_ui\db_sqlserver.py
+把我放在Python里的db_sqlserver.py放进notepad
+我们还需要放入我放在Python里的app_asgui.py
+notepad C:\ecommerce_flask_ui\app_asgui.py
+接下来在 PowerShell 跑
+python -c "import db_sqlserver; c = db_sqlserver.get_conn(); print('CONNECTED'); c.close()"  验证是否已经和VM DB取得链接（Output 会是 Connected）
+最后搬入我们的HTML到templates文件里面，依次放入我们的HTML进去：
+notepad C:\ecommerce_flask_ui\templates\base.html
+notepad C:\ecommerce_flask_ui\templates\ndex.html
+notepad C:\ecommerce_flask_ui\templates\register.html
+notepad C:\ecommerce_flask_ui\templates\login.html
+notepad C:\ecommerce_flask_ui\templates\customer.html
+notepad C:\ecommerce_flask_ui\templates\checkout.html
+notepad C:\ecommerce_flask_ui\templates\merchant.html
+做完这些之后我们输入python app_asgui.py
+看到[http://127.0.0.1:5000] 或者 (http://127.0.0.1:5000)
+复制到浏览器就能看到和我们在本机一样的网页了！！
+===========================================================================================================================================================
+这就是我们最终的版本了，根据老师的需求，我们可以灵活从这三种模板抽一个出来给老师！！
+本篇由LEON，GEMINI AI 和 CHATGPT（监督） 共同完成
