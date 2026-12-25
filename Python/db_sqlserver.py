@@ -35,7 +35,6 @@ def rows_to_dicts(cursor):
 
 
 def init_db():
-    # VM 上已通过 Schema.sql / Seed.sql 初始化 EcommerceDB，这里保持空操作
     return
 
 
