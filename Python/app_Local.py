@@ -12,7 +12,7 @@ from flask import (
 )
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from db import get_conn, init_db, log_audit, mask_card
+from db_lite import get_conn, init_db, log_audit, mask_card
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "dev-secret-change-before-vm")
