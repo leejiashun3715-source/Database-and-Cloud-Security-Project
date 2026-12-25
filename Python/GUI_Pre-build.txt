@@ -11,7 +11,7 @@ cd C:\ecommerce_flask_ui
 
 再用 Notepad 新建 index.html
 notepad C:\ecommerce_flask_ui\templates\index.html
-enter之后我们会跳去notepad里，确保notepad文件名字为index，把我放在HTML里的code copy&paste进去
+enter之后我们会跳去notepad里，确保notepad文件名字为index，把我放在Python里的Pre-build_index.html里的code copy&paste进去
 
 让我们回到power shell里写下
 cd C:\ecommerce_flask_ui
